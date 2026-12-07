@@ -108,6 +108,8 @@ p{line-height:1.65;font-size:14px;margin:0 0 10px}
 .mini.on{display:flex}
 .mini b{font-size:13px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
 .mini button{width:34px;height:34px;border-radius:50%;background:#ffffff1c;font-size:14px;flex:none}
+.ico{display:block;width:1em;height:1em;margin:auto;fill:currentColor}
+.mini button .ico{width:15px;height:15px}.mwb .ico{width:15px;height:15px}.trk .n .ico{width:12px;height:12px;margin-left:2px}.ctl .ico{width:26px;height:26px}.ctl .pp .ico{width:30px;height:30px}.i-s .ico{width:26px;height:26px}
 .hb{position:absolute;left:50%;bottom:7px;width:120px;height:5px;border-radius:3px;background:#ffffff66;transform:translateX(-50%);z-index:7;cursor:pointer}
 .tag{display:inline-block;font-size:11px;padding:3px 9px;border-radius:99px;border:1px solid var(--line);margin:0 4px 6px 0;color:var(--sub)}
 .cta{display:block;width:100%;padding:15px;border-radius:14px;background:var(--acc);color:#1a1405;font-weight:800;text-align:center;margin-top:8px}
@@ -191,13 +193,15 @@ p{line-height:1.65;font-size:14px;margin:0 0 10px}
   <i class="cam"></i>
   <div class="sb"><span id="sbt">9:00</span><span class="r">5G <i class="sig"><b></b><b></b><b></b><b></b></i><i class="bat"><b></b></i></span></div>
   <div class="view" id="view"></div>
-  <div class="mini" id="mini"><button id="mPrev" aria-label="이전 곡">⏮</button><b id="mTitle"></b><button id="mPlay" aria-label="재생">▶</button><button id="mNext" aria-label="다음 곡">⏭</button></div>
+  <div class="mini" id="mini"><button id="mPrev" aria-label="이전 곡"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5.5" width="2.4" height="13" rx="1.1"/><path d="M19.5 6.4v11.2a.9.9 0 0 1-1.4.74l-8.3-5.6a.9.9 0 0 1 0-1.48l8.3-5.6a.9.9 0 0 1 1.4.74z"/></svg></button><b id="mTitle"></b><button id="mPlay" aria-label="재생"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg></button><button id="mNext" aria-label="다음 곡"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="17.1" y="5.5" width="2.4" height="13" rx="1.1"/><path d="M4.5 6.4v11.2a.9.9 0 0 0 1.4.74l8.3-5.6a.9.9 0 0 0 0-1.48l-8.3-5.6a.9.9 0 0 0-1.4.74z"/></svg></button></div>
   <div class="hb" id="hb" title="홈으로"></div>
 </div>
 <audio id="au" preload="none"></audio>
 <script src="songs.js?v=20261207a"></script>
 <script src="cal.js?v=20261207b"></script>
 <script>
+var IC={play:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>',pause:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2"/></svg>',prev:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5.5" width="2.4" height="13" rx="1.1"/><path d="M19.5 6.4v11.2a.9.9 0 0 1-1.4.74l-8.3-5.6a.9.9 0 0 1 0-1.48l8.3-5.6a.9.9 0 0 1 1.4.74z"/></svg>',next:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="17.1" y="5.5" width="2.4" height="13" rx="1.1"/><path d="M4.5 6.4v11.2a.9.9 0 0 0 1.4.74l8.3-5.6a.9.9 0 0 0 0-1.48l-8.3-5.6a.9.9 0 0 0-1.4.74z"/></svg>'};
+
 (function(){
 var $=function(s,r){return (r||document).querySelector(s)}, view=$('#view'), au=$('#au');
 function el(h){var d=document.createElement('div');d.innerHTML=h;return d.firstElementChild}
@@ -240,14 +244,14 @@ function av(m){return '<div class="av">'+esc(m[2].slice(0,1))+'</div>'}
 var S={};
 function add(id,html){var d=el('<section class="scr" id="'+id+'">'+html+'</section>');view.appendChild(d);S[id]=d;return d}
 function bar(t){return '<div class="bar"><button data-go="home" aria-label="홈">‹</button><h1>'+t+'</h1></div>'}
-function tracks(team){return SONGS.map(function(s,i){return s.team===team?'<button class="trk" data-play="'+i+'"><span class="n">▶</span><span><b>'+esc(s.t)+'</b><small>'+esc(s.role)+'</small></span></button>':''}).join('')}
+function tracks(team){return SONGS.map(function(s,i){return s.team===team?'<button class="trk" data-play="'+i+'"><span class="n">'+IC.play+'</span><span><b>'+esc(s.t)+'</b><small>'+esc(s.role)+'</small></span></button>':''}).join('')}
 function ico(a){return '<button class="app" data-go="'+a[0]+'"><span class="ic '+a[1]+'">'+(LOGO[a[0]]||a[2])+'</span><em>'+a[3]+'</em></button>'}
 add('home','<div class="wd"><div class="w1"><small>오늘의 알림</small><b>후보가 발표됐어요</b><p>대상 후보 베스퍼<br>본상 후보 할시온<br>신인상 후보 포멜로</p></div>'
  +'<div class="w2"><div class="pill pa"><i>D-26</i>라임라이트 어워즈</div><div class="pill"><i id="hc">9:00</i>화요일, 12월 1일</div></div></div>'
  +'<div class="grid">'+[['vesper','i-v','V','VESPER'],['pomelo','i-p','P','POMELO'],['halcyon','i-h','H','HALCYON'],['lime','i-l','L','라임라이트']].map(ico).join('')+'</div>'
- +'<div class="mw"><div class="mwc" id="wcv"></div><div class="mwt" data-go="music"><small>지금 듣는 곡</small><b id="wt">LIMELIGHT</b><span id="ws">메인 테마</span><div class="prog" id="wpg"><i id="wpf"></i></div></div><div class="mwb"><button id="wPrev" aria-label="이전 곡">⏮</button><button id="wPlay" class="wp2" aria-label="재생">▶</button><button id="wNext" aria-label="다음 곡">⏭</button></div></div>'
+ +'<div class="mw"><div class="mwc" id="wcv"></div><div class="mwt" data-go="music"><small>지금 듣는 곡</small><b id="wt">LIMELIGHT</b><span id="ws">메인 테마</span><div class="prog" id="wpg"><i id="wpf"></i></div></div><div class="mwb"><button id="wPrev" aria-label="이전 곡">'+IC.prev+'</button><button id="wPlay" class="wp2" aria-label="재생">'+IC.play+'</button><button id="wNext" aria-label="다음 곡">'+IC.next+'</button></div></div>'
  +'<div class="sp"></div><div class="dots"><i class="on"></i><i></i></div>'
- +'<div class="dock">'+[['music','i-m','♪','음악'],['wiki','i-w','W','위키'],['cal','i-c','12','달력'],['start','i-s','▶','시작하기']].map(ico).join('')+'</div>');
+ +'<div class="dock">'+[['music','i-m','♪','음악'],['wiki','i-w','W','위키'],['cal','i-c','12','달력'],['start','i-s',IC.play,'시작하기']].map(ico).join('')+'</div>');
 Object.keys(TEAMS).forEach(function(k){var T=TEAMS[k];
  add(k,bar(T.nm+' OFFICIAL')+'<div class="hero"><div class="lg">'+LOGO[k]+'</div><h3>'+T.nm+'</h3><p>'+esc(T.copy)+'</p></div><div class="pad" style="padding-top:0">'
  +'<span class="tag">'+esc(T.co)+'</span><span class="tag">'+esc(T.tag)+'</span>'
@@ -259,7 +263,7 @@ add('lime',bar('라임라이트')+'<div class="hero"><h3 style="font-size:28px">
  +'<p>무대 위는 한 해에서 가장 눈부십니다. 그리고 무대 뒤에서는 계약과 돈과 자리가 오갑니다. 다 아는데 아무도 입에 올리지 않는 일들 사이에서, 당신은 어느 자리에 서나요.</p>'
  +'<h2>당신의 자리</h2>'+['아이돌 멤버 — 세 팀 가운데 한 팀에 들어갑니다','매니저 — 운전석에서 모든 것을 봅니다','트레이너 — 파트가 갈리는 날에 불려 옵니다','뮤지컬 쪽 사람 — 전공 배우 · 조연출 · 무대감독','스폰서 — 문이 닫히는 방에 앉습니다','커스텀 — 직접 정합니다'].map(function(t){return '<p style="margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">'+t+'</p>'}).join('')
  +'<h2>알아 두기</h2><p style="font-size:13px;color:var(--sub)">등장인물은 모두 성인입니다. 실제 인물 · 회사 · 방송 · 작품과 관계없는 이야기입니다. 업계의 어두운 면을 다루지만, 원치 않는 장면을 자세히 그리지 않습니다.</p>'
- +'<h2>테마</h2>'+SONGS.map(function(s,i){return s.team==='ALL'?'<button class="trk" data-play="'+i+'"><span class="n">▶</span><span><b>'+esc(s.t)+'</b><small>'+esc(s.role)+'</small></span></button>':''}).join('')+'</div>');
+ +'<h2>테마</h2>'+SONGS.map(function(s,i){return s.team==='ALL'?'<button class="trk" data-play="'+i+'"><span class="n">'+IC.play+'</span><span><b>'+esc(s.t)+'</b><small>'+esc(s.role)+'</small></span></button>':''}).join('')+'</div>');
 add('wiki',bar('위키')+'<div class="pad" id="wbody"></div>');
 function wikiList(){var h='<p class="note" style="font-size:12px;color:var(--sub)">누구나 고칠 수 있는 가상의 위키입니다. 확인되지 않은 내용이 섞여 있을 수 있습니다.</p>';
  Object.keys(TEAMS).forEach(function(k){h+='<h2>'+TEAMS[k].nm+'</h2>'+TEAMS[k].mem.map(function(m){return '<button class="wl" data-wiki="'+m[0]+'">'+esc(m[1])+'<small>'+esc(m[2])+' · '+esc(m[3])+'</small></button>'}).join('')});
@@ -303,7 +307,7 @@ S.cal.addEventListener('click',function(e){var b=e.target.closest('[data-cd],[da
 $('#cPrev').onclick=function(){calMove(-1)};$('#cNext').onclick=function(){calMove(1)};
 $('#cToday').onclick=function(){cy=2026;cm=12;csel=TODAY;calDraw()};
 add('start',bar('시작하기')+'<div class="pad"><div class="hero" style="padding:20px 0"><h3 style="font-size:24px">LIMELIGHT</h3><p>루나톡 위키 작품 · 크리스마스 이벤트 참가작</p></div><button class="cta" disabled>곧 공개돼요</button><p style="margin-top:14px;font-size:12px;color:var(--sub);text-align:center">공개되면 이 버튼이 작품으로 이어져요.</p></div>');
-add('music',bar('음악')+'<div class="np"><div class="cover" id="cv">LIMELIGHT</div><b id="nt">—</b><small id="ns"></small><div class="prog" id="pg"><i id="pf"></i></div><div class="tm"><span id="t0">0:00</span><span id="t1">0:00</span></div><div class="ctl"><button id="bp" aria-label="이전 곡">⏮</button><button class="pp" id="pp" aria-label="재생">▶</button><button id="bn" aria-label="다음 곡">⏭</button></div></div><div class="pad" style="padding-top:6px"><h2>가사</h2><div class="ly" id="ly"></div><h2>재생 목록</h2><div id="pl"></div></div>');
+add('music',bar('음악')+'<div class="np"><div class="cover" id="cv">LIMELIGHT</div><b id="nt">—</b><small id="ns"></small><div class="prog" id="pg"><i id="pf"></i></div><div class="tm"><span id="t0">0:00</span><span id="t1">0:00</span></div><div class="ctl"><button id="bp" aria-label="이전 곡">'+IC.prev+'</button><button class="pp" id="pp" aria-label="재생">'+IC.play+'</button><button id="bn" aria-label="다음 곡">'+IC.next+'</button></div></div><div class="pad" style="padding-top:6px"><h2>가사</h2><div class="ly" id="ly"></div><h2>재생 목록</h2><div id="pl"></div></div>');
 $('#pl').innerHTML=SONGS.map(function(s,i){return '<button class="trk" data-play="'+i+'"><span class="n">'+(i+1)+'</span><span><b>'+esc(s.t)+'</b><small>'+(s.team==='ALL'?'LIMELIGHT':s.team)+' · '+esc(s.role)+'</small></span></button>'}).join('');
 
 /* 이동 */
@@ -324,8 +328,8 @@ function load(i){idx=(i+SONGS.length)%SONGS.length;var s=SONGS[idx];au.src='audi
 function play(i){load(i);au.play().catch(function(){});mini()}
 function toggle(){if(idx<0){idx=0;au.play().catch(function(){});mini();return}au.paused?au.play().catch(function(){}):au.pause()}
 function mini(){$('#mini').classList.toggle('on',idx>=0&&cur!=='music'&&cur!=='home')}
-au.addEventListener('play',function(){$('#pp').textContent='⏸';$('#mPlay').textContent='⏸';$('#wPlay').textContent='⏸'});
-au.addEventListener('pause',function(){$('#pp').textContent='▶';$('#mPlay').textContent='▶';$('#wPlay').textContent='▶'});
+au.addEventListener('play',function(){$('#pp').innerHTML=IC.pause;$('#mPlay').innerHTML=IC.pause;$('#wPlay').innerHTML=IC.pause});
+au.addEventListener('pause',function(){$('#pp').innerHTML=IC.play;$('#mPlay').innerHTML=IC.play;$('#wPlay').innerHTML=IC.play});
 au.addEventListener('ended',function(){play(idx+1)});
 au.addEventListener('timeupdate',function(){var d=au.duration||0;$('#pf').style.width=$('#wpf').style.width=(d?au.currentTime/d*100:0)+'%';$('#t0').textContent=fmt(au.currentTime);$('#t1').textContent=fmt(d)});
 $('#pg').onclick=function(e){var r=this.getBoundingClientRect();if(au.duration)au.currentTime=(e.clientX-r.left)/r.width*au.duration};
