@@ -60,7 +60,10 @@ p{line-height:1.65;font-size:14px;margin:0 0 10px}
 .mem{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .mc{border-radius:16px;padding:14px;background:var(--cardbg,#ffffff10);border:1px solid var(--line);text-align:left}
 .av{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:18px;margin-bottom:10px;background:var(--avbg,#ffffff22);overflow:hidden}
-.av img{width:100%;height:100%;object-fit:cover}
+.av img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;background:#fff;transform:scale(1.3);transform-origin:50% 30%}
+.av:has(img){width:64px;height:64px}
+.nib .ih .av2.ph{width:132px;height:132px;border-radius:18px;overflow:hidden;background:#fff}
+.nib .ih .av2.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
 .mc b{display:block;font-size:15px}
 .mc small{display:block;color:var(--sub);font-size:11px;margin-top:2px}
 .mc p{font-size:12px;margin:8px 0 0;color:var(--ms,#d5d9e8)}
@@ -301,7 +304,10 @@ var LOGO={"glass":"<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/s
 function TN(t){return t==='ALL'?'LIMELIGHT':t==='MUSICAL'?'유리의 계절':t}
 var COV={MUSICAL:'linear-gradient(135deg,#e9f3f6,#8fb3c9)',VESPER:'linear-gradient(135deg,#0d1230,#3b4a8c)',POMELO:'linear-gradient(135deg,#ffe36b,#ff8f6b)',HALCYON:'linear-gradient(135deg,#dff0ff,#7fb8ff)',ALL:'linear-gradient(135deg,#f6e7a1,#c9a646)'};
 function who(code){for(var k in TEAMS){var m=TEAMS[k].mem;for(var i=0;i<m.length;i++)if(m[i][0]===code)return {team:k,m:m[i]}}}
-function av(m){return '<div class="av">'+esc(m[2].slice(0,1))+'</div>'}
+/* 인물 사진(2026-12-09): ITIMG의 기본 그림(사복 0번). 못 불러오면 글자로 돌아가요. */
+var SUP={'진해령':'haeryeong','마정후':'jeonghu','구태성':'taeseong','천보람':'boram','함지석':'jiseok','탁현우':'hyeonu','곽진우':'jinwoo','도경환':'gyeonghwan','표민재':'minjae','선우연':'wooyeon','금기현':'gihyeon','왕도겸':'dogyeom','설재희':'jaehee','채이든':'ideun','연서우':'seowoo'};
+function face(code,ch){return '<img src="https://itimg.kr/8265/limelight/'+code+'/0.webp" alt="'+esc(ch)+'" loading="lazy" onerror="this.replaceWith(this.alt)">'}
+function av(m){return '<div class="av">'+face(m[0],m[2].slice(0,1))+'</div>'}
 
 /* 화면 */
 var S={};
@@ -345,7 +351,7 @@ function wbox(id,open){var b=WK.box[id];if(!b)return '';
 function winfo(t,d){if(!d.info)return '';var tm=teamOf(t),b=null;(d.box||[]).forEach(function(x){if(!b&&WK.box[x]&&WK.box[x].logo)b=WK.box[x]});b=b||{col:'#00a495',fg:'#fff'};
  var rows=[];for(var k in d.info)rows.push([k,esc(d.info[k])]);
  if(tm){rows.push(['소속 그룹',wa(TEAMS[tm.k].ko)+' ('+TEAMS[tm.k].nm+')']);rows.push(['포지션',esc(tm.m[3])]);rows.push(['소속사',wa(TEAMS[tm.k].co==='노스윈드'?'노스윈드':TEAMS[tm.k].co)])}
- return '<div class="nib" style="--c:'+b.col+';--f:'+b.fg+'"><div class="ih"><div class="av2">'+esc(t.slice(t.length>2?1:0,t.length>2?2:1))+'</div><b>'+esc(t)+'</b><small>'+esc(d.s||'')+'</small></div><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table></div>'}
+ return '<div class="nib" style="--c:'+b.col+';--f:'+b.fg+'"><div class="ih"><div class="av2'+((tm||SUP[t])?' ph':'')+'">'+((tm||SUP[t])?face(tm?tm.m[0]:SUP[t],t.slice(t.length>2?1:0,t.length>2?2:1)):esc(t.slice(t.length>2?1:0,t.length>2?2:1)))+'</div><b>'+esc(t)+'</b><small>'+esc(d.s||'')+'</small></div><table>'+rows.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'}).join('')+'</table></div>'}
 function wdoc(t,from){var d=WK.docs[t];if(!d)return wsearch(t);WCUR=t;
  var secs=d.secs.slice(),tm=teamOf(t);
  if(tm&&WIKI[tm.m[0]])secs.push(['여담','<ul>'+WIKI[tm.m[0]].map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>',0]);
