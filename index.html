@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .sp{flex:1;min-height:20px}
 .dots{display:flex;justify-content:center;gap:6px;padding:6px 0 10px}.dots i{width:6px;height:6px;border-radius:50%;background:#1c203340}.dots i.on{background:#1c2033}
 .dock{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:6px 14px 34px}
-.dock .app em{display:none}
+.dock .app em{font-size:10.5px;color:#3c4563}
 /* 앱 공통 */
 .bar{position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:10px;padding:10px 14px;background:var(--tb,#0b0d14ee);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .bar button{width:34px;height:34px;border-radius:50%;background:#ffffff14;font-size:18px}
@@ -316,6 +316,12 @@ var LOGO={"glass":"<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/s
 function TN(t){return t==='ALL'?'LIMELIGHT':t==='MUSICAL'?'유리의 계절':t}
 /* 그림 로고(img/logo) · 곡 표지(img/cover). 「유리의 계절」 온실은 그림이 없어 SVG 그대로 */
 var LOGOIMG={vesper:1,pomelo:1,halcyon:1,lime:1};
+/* 처음 보는 사람도 알아보게 글자 대신 그림 아이콘(2026-12-09 사용자 「아이콘 좀 더 알아보기 쉽게」) */
+function pic(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+var PIC={music:pic('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
+ wiki:pic('<path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/>'),
+ cal:pic('<rect x="3" y="4" width="18" height="18" rx="2.5"/><path d="M16 2v4M8 2v4M3 9h18"/><text x="12" y="19.2" font-size="8.5" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" font-family="sans-serif">12</text>'),
+ start:pic('<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M10 7.5l5 2.8-5 2.8z" fill="currentColor"/>')};
 function logo(k){return LOGOIMG[k]?'<img class="lgi" src="img/logo/'+k+'.webp" alt="">':(LOGO[k]||'')}
 function cov(id){return 'img/cover/'+id+'.webp'}
 function tcv(s){return '<img class="tcv" src="'+cov(s.id)+'" alt="" loading="lazy">'}
@@ -337,7 +343,7 @@ add('home','<div class="wd"><div class="w1"><small>오늘의 알림</small><b>�
  +'<div class="grid">'+[['vesper','i-v','V','VESPER'],['pomelo','i-p','P','POMELO'],['halcyon','i-h','H','HALCYON'],['lime','i-l','L','라임라이트']].map(ico).join('')+'</div>'
  +'<div class="mw"><div class="mwc" id="wcv"></div><div class="mwt" data-go="music"><small>지금 듣는 곡</small><b id="wt">LIMELIGHT</b><span id="ws">메인 테마</span><div class="prog" id="wpg"><i id="wpf"></i></div></div><div class="mwb"><button id="wPrev" aria-label="이전 곡">'+IC.prev+'</button><button id="wPlay" class="wp2" aria-label="재생">'+IC.play+'</button><button id="wNext" aria-label="다음 곡">'+IC.next+'</button></div></div>'
  +'<div class="sp"></div><div class="dots"><i class="on"></i><i></i></div>'
- +'<div class="dock">'+[['music','i-m','♪','음악'],['wiki','i-w','W','위키'],['cal','i-c','12','달력'],['start','i-s',IC.play,'시작하기']].map(ico).join('')+'</div>');
+ +'<div class="dock">'+[['music','i-m',PIC.music,'음악'],['wiki','i-w',PIC.wiki,'위키'],['cal','i-c',PIC.cal,'달력'],['start','i-s',PIC.start,'시작하기']].map(ico).join('')+'</div>');
 Object.keys(TEAMS).forEach(function(k){var T=TEAMS[k];
  add(k,bar(T.nm+' OFFICIAL')+'<div class="hero"><div class="lg im">'+logo(k)+'</div><h3>'+T.nm+'</h3><p>'+esc(T.copy)+'</p></div><div class="pad" style="padding-top:0">'
  +'<span class="tag">'+esc(T.co)+'</span><span class="tag">'+esc(T.tag)+'</span>'
