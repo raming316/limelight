@@ -167,6 +167,9 @@ p{line-height:1.65;font-size:14px;margin:0 0 10px}
 .tm{display:flex;justify-content:space-between;font-size:11px;color:var(--sub);margin:0 6px}
 .ctl{display:flex;justify-content:center;align-items:center;gap:26px;margin:12px 0 4px;font-size:22px}
 .ctl .pp{width:60px;height:60px;border-radius:50%;background:var(--ink);color:#111;font-size:24px}
+.ctl .pp.hint{animation:pphint 1.2s ease-in-out infinite;background:var(--acc)}
+@keyframes pphint{0%,100%{box-shadow:0 0 0 0 #e9d27a99}50%{box-shadow:0 0 0 14px #e9d27a00}}
+@media (prefers-reduced-motion:reduce){.ctl .pp.hint{animation:none}}
 .opt{display:flex;align-items:center;gap:12px;margin:10px 6px 0}.opt button{width:36px;height:36px;border-radius:50%;flex:none;color:var(--sub);position:relative}.opt button .ico{width:20px;height:20px}.opt button.on{color:var(--acc);background:#ffffff14}.opt .vol{flex:1;display:flex;align-items:center;gap:6px}#rp::after{content:"1";position:absolute;right:3px;top:3px;font-size:9px;font-weight:800;line-height:13px;width:13px;height:13px;border-radius:50%;background:var(--sub);color:#111}#rp.on::after{background:var(--acc)}.opt input[type=range]{flex:1;height:4px;accent-color:var(--acc);cursor:pointer}.ly{white-space:pre-wrap;font-size:14px;line-height:1.9;color:#d9dcec;padding:6px 4px 0;text-align:center}
 .mini{position:absolute;left:10px;right:10px;bottom:22px;z-index:6;display:none;align-items:center;gap:10px;padding:9px 12px;border-radius:16px;background:#1a1e2ef2;border:1px solid #ffffff22;box-shadow:0 10px 30px #000a;color:#f3f4f8}
 .mini.on{display:flex}
@@ -465,6 +468,9 @@ $('#bp').onclick=$('#mPrev').onclick=function(){play(idx-1)};
 $('#mTitle').onclick=function(){go('music')};
 if(SONGS.length){load(0);idx=-1}
 var q=new URLSearchParams(location.search);go(q.get('s')||'home',q.get('w')||'');
+/* 곡 바로 열기(2026-12-09 · 루나톡 소개 카드의 곡 링크): ?s=music&p=곡id → 그 곡을 골라 두고 재생을 시도. 브라우저가 막으면 재생 단추를 반짝여요. */
+(function(){var p=q.get('p');if(!p)return;var i=-1;SONGS.forEach(function(s,k){if(s.id===p)i=k});if(i<0)return;load(i);if(cur!=='music')go('music');
+ au.play().then(mini,function(){$('#pp').classList.add('hint');au.addEventListener('play',function(){$('#pp').classList.remove('hint')},{once:true})})})();
 })();
 </script>
 </body>
