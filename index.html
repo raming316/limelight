@@ -202,6 +202,7 @@ a.cta{text-decoration:none}
 .mwc{width:58px;height:58px;border-radius:17px;flex:none;display:grid;place-items:center}.mwc svg{width:60%;height:60%}
 .mwt{flex:1;min-width:0;cursor:pointer}.mwt small{display:block;font-size:10px;color:#5d6788}.mwt b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mwt span{font-size:11px;color:#5d6788}
 .mwt .prog{margin:7px 0 0;background:#1c203322;height:3px}.mwt .prog i{background:#2f5fd6}
+.mw.tz{margin-top:10px;padding:8px 12px;cursor:pointer}.mw.tz .mwc{width:40px;height:40px;border-radius:12px}.mw.tz .mwt b{font-size:14px}
 .mwb{display:flex;align-items:center;gap:4px;flex:none}.mwb button{width:34px;height:34px;border-radius:50%;font-size:14px;color:#1c2033}.mwb .wp2{width:42px;height:42px;background:#1c2033;color:#fff;font-size:15px}
 /* 달력 */
 #cal{background:#fbfbfd;color:#1c1f2a;--sub:#7a7f8c;--line:#1c1f2a14;--tb:#fbfbfdee;--acc:#e0344f}
@@ -245,6 +246,8 @@ a.cta{text-decoration:none}
  .phone{border-radius:30px;border:7px solid #23252d;box-shadow:0 40px 120px #000c,0 0 0 1.5px #3a3d48,inset 0 0 0 1px #00000040}
  .cam{display:block;position:absolute;top:10px;left:50%;margin-left:-6px;width:12px;height:12px;border-radius:50%;background:#07080c;box-shadow:inset 0 0 0 2px #23263a;z-index:8}
 }
+/* 예고 카드(2026-12-20)가 들어간 만큼, 키 작은 화면에서는 홈의 여백을 줄여요 */
+@media(max-height:800px){.wd{padding-top:12px}.grid{gap:16px 6px;padding-top:18px}.mw{margin-top:14px}.mw.tz{margin-top:8px}.sp{min-height:6px}.dock{padding-bottom:26px}}
 @media(min-width:900px) and (min-height:640px){
  .phone{width:min(94vw,calc(94dvh*.9),840px);height:min(94dvh,930px);border-radius:26px;border-width:9px}
  .cam{left:auto;right:30px;margin:0}.sb{padding-right:58px}
@@ -253,6 +256,8 @@ a.cta{text-decoration:none}
  .ic{width:72px;height:72px;border-radius:23px;font-size:27px}.app{font-size:12px;gap:9px}
  .dock{padding:8px 150px 40px}
  .mw{margin:34px 90px 0;padding:18px 20px;gap:18px}.mwc{width:84px;height:84px;border-radius:22px}.mwt b{font-size:20px}.mwt span{font-size:13px}.mwt small{font-size:11px}.mwb button{width:42px;height:42px;font-size:17px}.mwb .wp2{width:54px;height:54px;font-size:19px}
+ .mw.tz{padding:8px 20px}.mw.tz .mwt b{font-size:15px}
+ #home .wd{padding-top:22px}#home .grid{padding-top:30px;row-gap:22px}#home .mw{margin-top:24px}#home .mw.tz{margin-top:10px}#home .sp{min-height:8px}#home .dock{padding-bottom:30px}
  .pad{padding:22px 34px 120px}.hero{padding:44px 20px 30px}.hero h3{font-size:44px}
  .mem{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
  #music.on{display:grid;grid-template-columns:1fr 1fr;align-content:start}
@@ -276,9 +281,9 @@ a.cta{text-decoration:none}
   <div class="hb" id="hb" title="홈으로"></div>
 </div>
 <audio id="au" preload="none"></audio>
-<script src="songs.js?v=20261213a"></script>
-<script src="cal.js?v=20261213a"></script>
-<script src="wiki.js?v=20261213a"></script>
+<script src="songs.js?v=20261220a"></script>
+<script src="cal.js?v=20261220a"></script>
+<script src="wiki.js?v=20261220a"></script>
 <script>
 var IC={rep1:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10l-2-2 1.4-1.4L20.8 8l-4.4 4.4L15 11l2-2H7a2 2 0 0 0-2 2v1H3v-1a4 4 0 0 1 4-4zm10 10H7l2 2-1.4 1.4L3.2 16l4.4-4.4L9 13l-2 2h10a2 2 0 0 0 2-2v-1h2v1a4 4 0 0 1-4 4z"/></svg>',vol:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L11.6 6a.8.8 0 0 1 1.4.6v10.8a.8.8 0 0 1-1.4.6l-4.4-3.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/><path d="M15.6 8.4a5 5 0 0 1 0 7.2l-1.3-1.3a3.2 3.2 0 0 0 0-4.6zM18.2 5.8a8.6 8.6 0 0 1 0 12.4l-1.3-1.3a6.8 6.8 0 0 0 0-9.8z"/></svg>',mute:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.2L11.6 6a.8.8 0 0 1 1.4.6v10.8a.8.8 0 0 1-1.4.6l-4.4-3.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/><path d="M15.3 9.1l1.3-1.3 2.2 2.2 2.2-2.2 1.3 1.3-2.2 2.2 2.2 2.2-1.3 1.3-2.2-2.2-2.2 2.2-1.3-1.3 2.2-2.2z"/></svg>',play:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.6v12.8a1 1 0 0 0 1.52.85l10.2-6.4a1 1 0 0 0 0-1.7L9.52 4.75A1 1 0 0 0 8 5.6z"/></svg>',pause:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="3.8" height="14" rx="1.2"/><rect x="13.7" y="5" width="3.8" height="14" rx="1.2"/></svg>',prev:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="5.5" width="2.4" height="13" rx="1.1"/><path d="M19.5 6.4v11.2a.9.9 0 0 1-1.4.74l-8.3-5.6a.9.9 0 0 1 0-1.48l8.3-5.6a.9.9 0 0 1 1.4.74z"/></svg>',next:'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="17.1" y="5.5" width="2.4" height="13" rx="1.1"/><path d="M4.5 6.4v11.2a.9.9 0 0 0 1.4.74l8.3-5.6a.9.9 0 0 0 0-1.48l-8.3-5.6a.9.9 0 0 0-1.4.74z"/></svg>'};
 
@@ -328,6 +333,12 @@ var LOGOIMG={vesper:1,pomelo:1,halcyon:1,lime:1,moon:1};
 LOGO.moon='<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><path d="M60 12A40 40 0 1 0 90 72A32 32 0 1 1 60 12Z" fill="currentColor"/><path d="M76 20l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="currentColor" opacity=".8"/></svg>';
 /* 공개 작품(2026-12-09 사용자 「이거 공개주소로 쓸거니까」): 루나톡 75868 */
 var WORK='https://lunatalk.chat/character/detail/75868';
+/* 에덴챗 작품 주소(2026-12-20). 비어 있으면 「에덴챗에서 시작하기」 단추가 안 보여요. */
+var EDEN='https://www.eden-chat.com/works/01a29276-0e44-728c-9068-e31e2bb8349e';
+/* 시란 그림 미리보기 주소(2026-12-20 · 아이돌\미리보기_주소.json 의 female · male). 주소를 비우면 그 단추가 안 보여요. */
+var PREVIEW=[['여자 인물','https://si-ran.com/preview?t=https%3A%2F%2Fitimg.kr%2F8265%2Flimelight2%2F%EC%BA%90%EB%A6%AD%ED%84%B0%2F%EC%83%81%ED%99%A9.webp&c=eunjae~serin~gayul~haedam~haeryeong~eunbyeol~dagyeom~sea~haru~rian~yesol~boram~naru~wooyeon~jaehee~ideun~seowoo~fuser&l=X&s=0..18~20..21~23..27~100..118~120..125~150..158~200..218~220..226~250..258~300..318~320..324~350..358~400..418~420..423~450..458~600..602~700..706~710..718~720..721~730..731~800..811~850..860'],['남자 인물','https://si-ran.com/preview?t=https%3A%2F%2Fitimg.kr%2F8265%2Flimelight2%2F%EC%BA%90%EB%A6%AD%ED%84%B0%2F%EC%83%81%ED%99%A9.webp&c=jeonghu~taeseong~yungyeom~doha~haejun~taegyeong~jiseok~hyeonu~gihyeon~dogyeom~jinwoo~gyeonghwan~minjae&l=X&s=0..18~20~23..25~27~100..118~120..125~200..218~220..226~300..318~320..324~400..418~420..423']];
+function edenBtn(){return EDEN?'<a class="cta" href="'+esc(EDEN)+'" target="_blank" rel="noopener">에덴챗에서 시작하기</a>':''}
+function sidx(id){for(var i=0;i<SONGS.length;i++)if(SONGS[i].id===id)return i;return -1}
 /* 처음 보는 사람도 알아보게 글자 대신 그림 아이콘(2026-12-09 사용자 「아이콘 좀 더 알아보기 쉽게」) */
 function pic(p){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
 var PIC={music:pic('<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>'),
@@ -341,7 +352,7 @@ var COV={MUSICAL:'linear-gradient(135deg,#e9f3f6,#8fb3c9)',VESPER:'linear-gradie
 function who(code){for(var k in TEAMS){var m=TEAMS[k].mem;for(var i=0;i<m.length;i++)if(m[i][0]===code)return {team:k,m:m[i]}}}
 /* 인물 사진(2026-12-09): ITIMG의 기본 그림(사복 0번). 못 불러오면 글자로 돌아가요. */
 var SUP={'진해령':'haeryeong','마정후':'jeonghu','구태성':'taeseong','천보람':'boram','함지석':'jiseok','탁현우':'hyeonu','곽진우':'jinwoo','도경환':'gyeonghwan','표민재':'minjae','선우연':'wooyeon','금기현':'gihyeon','왕도겸':'dogyeom','설재희':'jaehee','채이든':'ideun','연서우':'seowoo'};
-function face(code,ch){return '<img src="https://itimg.kr/8265/limelight/'+code+'/0.webp" alt="'+esc(ch)+'" loading="lazy" onerror="this.replaceWith(this.alt)">'}
+function face(code,ch){return '<img src="https://itimg.kr/8265/limelight2/'+code+'/0.webp" alt="'+esc(ch)+'" loading="lazy" onerror="this.replaceWith(this.alt)">'}
 function av(m){return '<div class="av">'+face(m[0],m[2].slice(0,1))+'</div>'}
 
 /* 화면 */
@@ -354,26 +365,30 @@ add('home','<div class="wd"><div class="w1"><small>오늘의 알림</small><b>�
  +'<div class="w2"><div class="pill pa"><i>D-26</i>라임라이트 어워즈</div><div class="pill"><i id="hc">9:00</i>화요일, 12월 1일</div></div></div>'
  +'<div class="grid">'+[['vesper','i-v','V','VESPER'],['pomelo','i-p','P','POMELO'],['halcyon','i-h','H','HALCYON'],['lime','i-l','L','라임라이트'],['moon','i-u','N','NARU']].map(ico).join('')+'</div>'
  +'<div class="mw"><div class="mwc" id="wcv"></div><div class="mwt" data-go="music"><small>지금 듣는 곡</small><b id="wt">LIMELIGHT</b><span id="ws">메인 테마</span><div class="prog" id="wpg"><i id="wpf"></i></div></div><div class="mwb"><button id="wPrev" aria-label="이전 곡">'+IC.prev+'</button><button id="wPlay" class="wp2" aria-label="재생">'+IC.play+'</button><button id="wNext" aria-label="다음 곡">'+IC.next+'</button></div></div>'
+ +'<div class="mw tz" data-go="cal" data-arg="2027-03-12" role="button"><div class="mwc im" style="background-image:url('+cov('dongsan')+')"></div><div class="mwt"><small>3월 12일 · KBN 공개홀 재개관</small><b>〈동산〉 첫 무대</b></div></div>'
  +'<div class="sp"></div><div class="visits" data-site="limelight" style="text-align:center;font-size:11px;min-height:16px;margin-bottom:4px;color:#3c4563"></div><div class="dots"><i class="on"></i><i></i></div>'
  +'<div class="dock">'+[['music','i-m',PIC.music,'음악'],['wiki','i-w',PIC.wiki,'위키'],['cal','i-c',PIC.cal,'달력'],['start','i-s',PIC.start,'시작하기']].map(ico).join('')+'</div>');
 Object.keys(TEAMS).forEach(function(k){var T=TEAMS[k];
  add(k,bar(T.nm+' OFFICIAL')+'<div class="hero"><div class="lg im">'+logo(k)+'</div><h3>'+T.nm+'</h3><p>'+esc(T.copy)+'</p></div><div class="pad" style="padding-top:0">'
- +'<span class="tag">'+esc(T.co)+'</span><span class="tag">'+esc(T.tag)+'</span>'+(T.note?'<p style="font-size:12px;color:var(--sub);margin:8px 2px 0">※ '+esc(T.note)+'</p>':'')
+ +'<span class="tag">'+esc(T.co)+'</span><span class="tag">'+esc(T.tag)+'</span>'+(k==='moon'?'<span class="tag">루나톡 only</span>':'')+(T.note?'<p style="font-size:12px;color:var(--sub);margin:8px 2px 0">※ '+esc(T.note)+'</p>':'')
  +'<h2>MEMBERS</h2><div class="mem">'+T.mem.map(function(m){return '<button class="mc" data-wiki="'+m[0]+'">'+av(m)+'<b>'+esc(m[2])+'</b><small>'+esc(m[1])+' · '+esc(m[3])+'</small><p>'+esc(m[4])+'</p></button>'}).join('')+'</div>'
  +'<h2>DISCOGRAPHY</h2>'+tracks(T.nm)
  +'<h2>SCHEDULE</h2><ul class="sch">'+T.sch.map(function(s){return '<li><time>'+s[0]+'</time><span>'+esc(s[1])+'</span></li>'}).join('')+'</ul></div>')});
 add('lime',bar('라임라이트')+'<div class="hero"><h3 style="font-size:28px">LIMELIGHT</h3><p>세 팀과 한 사람, 그리고 12월.</p></div><div class="pad" style="padding-top:0">'
  +'<p>2026년 겨울, 서울. 재계약을 앞둔 7년 차 정상급 걸그룹, 정산 0원의 2년 차 걸그룹, 가장 잘나가는 6년 차 보이그룹. 급이 다른 세 팀이 12월 27일 한 무대에 섭니다.</p>'
  +'<p>무대 위는 한 해에서 가장 눈부십니다. 그리고 무대 뒤에서는 계약과 돈과 자리가 오갑니다. 다 아는데 아무도 입에 올리지 않는 일들 사이에서, 당신은 어느 자리에 서나요.</p>'
- +'<h2>당신의 자리</h2>'+['아이돌 멤버 — 세 팀 가운데 한 팀에 들어갑니다','매니저 — 운전석에서 모든 것을 봅니다','트레이너 — 파트가 갈리는 날에 불려 옵니다','뮤지컬 쪽 사람 — 전공 배우 · 조연출 · 무대감독','스폰서 — 문이 닫히는 방에 앉습니다','문 엔터 매니저 — 나루의 서울 첫 매니저가 됩니다 (NEW)','커스텀 — 직접 정합니다'].map(function(t){return '<p style="margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">'+t+'</p>'}).join('')
+ +'<h2>당신의 자리</h2>'+['아이돌 멤버 — 세 팀 가운데 한 팀에 들어갑니다','매니저 — 운전석에서 모든 것을 봅니다','트레이너 — 파트가 갈리는 날에 불려 옵니다','뮤지컬 쪽 사람 — 전공 배우 · 조연출 · 무대감독','스폰서 — 문이 닫히는 방에 앉습니다','문 엔터 매니저 — 나루의 서울 첫 매니저가 됩니다 <span class="tag" style="margin:0 0 0 4px;font-size:10px;padding:1px 6px;white-space:nowrap">루나톡 only</span>','커스텀 — 직접 정합니다'].map(function(t){return '<p style="margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">'+t+'</p>'}).join('')
+ +'<p style="font-size:12px;color:var(--sub);margin-top:8px">여자 캐릭터로 플레이하면 주인공 그림이 따로 나와요.</p>'
  +'<h2>두 가지 분위기</h2>'+['기본 모드 — 무대 뒤까지 묵직하게. 마음은 쉽게 열리지 않고, 구하는 데에는 값이 따릅니다','하렘 모드 — 같은 세계를 달달하게. 스폰 거래 없이 마음이 빨리 열리고, 여러 사람과 함께 사귈 수 있습니다'].map(function(t){return '<p style="margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">'+t+'</p>'}).join('')
  +'<p style="font-size:12px;color:var(--sub);margin-top:8px">시작할 때 고르고, 이야기 도중에도 폰의 「내 정보」에서 바꿀 수 있어요.</p>'
- +'<h2>새 얼굴 — 나루 <small style="font-size:11px;color:var(--sub)">12월 15일 업데이트</small></h2><button class="mc" data-go="moon" style="width:100%;text-align:left"><b>문 엔터테인먼트의 솔로 가수 나루</b><p>데뷔 12년 차, 회사를 혼자 먹여 살리는 업계의 대선배. 올해 어워즈에는 후보에서 스스로 빠지고 특별무대에 서요.</p></button>'
+ +'<h2>겨울 업데이트 <small style="font-size:11px;color:var(--sub)">새 소식</small></h2>'+'<p style="margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">그림을 전부 새로 그렸어요. 손으로 그린 느낌의 새 그림체예요.</p>'+'<p style="margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">2027년 1～2월 일정이 늘었어요. 무대가 끊기는 석 달, 새 공개홀의 첫 무대를 누가 서는지를 둘러싼 이야기예요.</p>'
+ +'<button class="trk" data-play="'+sidx('dongsan')+'" style="padding:10px 0"><span class="n">'+IC.play+'</span>'+tcv({id:'dongsan'})+'<span><b style="font-size:13px;font-weight:400">새 테마곡 「동산」이 실렸어요.</b><small>눌러서 들어 보기</small></span></button>'+'<p style="margin:0;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px">여자 캐릭터로 플레이할 때 쓰는 주인공 그림이 생겼어요.</p>'
+ +'<h2>새 얼굴 — 나루 <small style="font-size:11px;color:var(--sub)">12월 15일 업데이트</small> <span class="tag" style="margin:0 0 0 4px;letter-spacing:0;font-weight:400">루나톡 only</span></h2><button class="mc" data-go="moon" style="width:100%;text-align:left"><b>문 엔터테인먼트의 솔로 가수 나루</b><p>데뷔 12년 차, 회사를 혼자 먹여 살리는 업계의 대선배. 올해 어워즈에는 후보에서 스스로 빠지고 특별무대에 서요.</p></button>'
  +'<p style="font-size:12px;color:var(--sub);margin-top:6px">※ 나루는 루나톡 마스코트를 빌려 온 비공식 2차 창작 캐릭터예요.</p>'
  +'<h2>알아 두기</h2><p style="font-size:13px;color:var(--sub)">등장인물은 모두 성인입니다. 실제 인물 · 회사 · 방송 · 작품과 관계없는 이야기입니다. 업계의 어두운 면을 다루지만, 원치 않는 장면을 자세히 그리지 않습니다.</p>'
  +'<h2>뮤지컬 「유리의 계절」</h2>'+SONGS.map(function(s,i){return s.team==='MUSICAL'?'<button class="trk" data-play="'+i+'"><span class="n">'+IC.play+'</span>'+tcv(s)+'<span><b>'+esc(s.t)+'</b><small>'+esc(s.role)+'</small></span></button>':''}).join('')
  +'<h2>테마</h2>'+SONGS.map(function(s,i){return s.team==='ALL'?'<button class="trk" data-play="'+i+'"><span class="n">'+IC.play+'</span>'+tcv(s)+'<span><b>'+esc(s.t)+'</b><small>'+esc(s.role)+'</small></span></button>':''}).join('')
- +'<a class="cta" style="margin-top:26px" href="'+WORK+'" target="_blank" rel="noopener">루나톡에서 시작하기</a></div>');
+ +'<a class="cta" style="margin-top:26px" href="'+WORK+'" target="_blank" rel="noopener">루나톡에서 시작하기</a>'+edenBtn()+'</div>');
 /*WIKI-JS*/
 var WK=window.WK||{docs:{},alias:{},box:{},cats:{}},WH=[],WCUR=null;
 add('wiki','<div class="nh"><button id="wBack" aria-label="뒤로">‹</button><b data-doc="">라임라이트 위키</b><form id="wForm"><input id="wq" list="wql" placeholder="여기에서 검색" autocomplete="off"><button aria-label="검색">⌕</button></form><datalist id="wql"></datalist></div><div class="nw" id="wbody"></div>');
@@ -464,7 +479,7 @@ S.cal.addEventListener('click',function(e){var b=e.target.closest('[data-cd],[da
  var s=b.getAttribute('data-cd');csel=s;cy=+s.slice(0,4);cm=+s.slice(5,7);calDraw()});
 $('#cPrev').onclick=function(){calMove(-1)};$('#cNext').onclick=function(){calMove(1)};
 $('#cToday').onclick=function(){cy=2026;cm=12;csel=TODAY;calDraw()};
-add('start',bar('시작하기')+'<div class="pad"><div class="hero" style="padding:20px 0"><div class="lg im" style="margin-bottom:14px">'+logo('lime')+'</div><h3 style="font-size:24px">LIMELIGHT</h3><p>루나톡 위키 작품 · 크리스마스 이벤트 참가작</p></div><a class="cta" href="'+WORK+'" target="_blank" rel="noopener">루나톡에서 시작하기</a><button class="cta cta2" data-go="lime">작품 소개 · 두 가지 분위기 보기</button><p style="margin-top:14px;font-size:12px;color:var(--sub);text-align:center">19세 이상 이용 가능한 작품이에요. 루나톡에서 성인 인증 후 열려요.</p></div>');
+add('start',bar('시작하기')+'<div class="pad"><div class="hero" style="padding:20px 0"><div class="lg im" style="margin-bottom:14px">'+logo('lime')+'</div><h3 style="font-size:24px">LIMELIGHT</h3><p>루나톡 위키 작품 · 크리스마스 이벤트 참가작</p></div><a class="cta" href="'+WORK+'" target="_blank" rel="noopener">루나톡에서 시작하기</a>'+edenBtn()+'<button class="cta cta2" data-go="lime">작품 소개 · 두 가지 분위기 보기</button>'+(function(){var b=PREVIEW.filter(function(p){return p[1]}).map(function(p){return '<a class="cta cta2" href="'+esc(p[1])+'" target="_blank" rel="noopener">🖼 그림 전부 미리 보기'+(p[0]?' · '+p[0]:'')+'</a>'}).join('');return b?b+'<p style="margin:6px 0 0;font-size:11px;color:var(--sub);text-align:center">성인 그림 포함</p>':''})()+'<p style="margin-top:14px;font-size:12px;color:var(--sub);text-align:center">19세 이상 이용 가능한 작품이에요. 루나톡에서 성인 인증 후 열려요.</p></div>');
 add('music',bar('음악')+'<div class="np"><div class="cover" id="cv">LIMELIGHT</div><b id="nt">—</b><small id="ns"></small><div class="prog" id="pg"><i id="pf"></i></div><div class="tm"><span id="t0">0:00</span><span id="t1">0:00</span></div><div class="ctl"><button id="bp" aria-label="이전 곡">'+IC.prev+'</button><button class="pp" id="pp" aria-label="재생">'+IC.play+'</button><button id="bn" aria-label="다음 곡">'+IC.next+'</button></div><div class="opt"><button id="rp" aria-label="한 곡 반복" aria-pressed="false" title="한 곡 반복">'+IC.rep1+'</button><div class="vol"><button id="mu" aria-label="음소거" title="음소거">'+IC.vol+'</button><input type="range" id="vl" min="0" max="1" step="0.01" value="1" aria-label="볼륨"></div></div></div><div class="pad" style="padding-top:6px"><h2>가사</h2><div class="ly" id="ly"></div><h2>재생 목록</h2><div id="pl"></div></div>');
 $('#pl').innerHTML=SONGS.map(function(s,i){return '<button class="trk" data-play="'+i+'"><span class="n">'+(i+1)+'</span>'+tcv(s)+'<span><b>'+esc(s.t)+'</b><small>'+TN(s.team)+' · '+esc(s.role)+'</small></span></button>'}).join('');
 
@@ -475,7 +490,7 @@ function go(id,arg){if(!S[id])id='home';Object.keys(S).forEach(function(k){S[k].
 document.addEventListener('click',function(e){var t=e.target.closest('[data-go],[data-wiki],[data-play]');if(t&&cur==='wiki'&&t.closest('#wiki')&&!t.hasAttribute('data-play')&&!t.hasAttribute('data-go'))return;if(!t)return;
  if(t.hasAttribute('data-play')){play(+t.getAttribute('data-play'));return}
  if(t.hasAttribute('data-wiki')){go('wiki',t.getAttribute('data-wiki'));return}
- go(t.getAttribute('data-go'))});
+ go(t.getAttribute('data-go'),t.getAttribute('data-arg'))});
 $('#hb').onclick=function(){go('home')};
 
 /* 재생 */
